@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heart Risk Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Clinical ML assistant</p>
+        <h1>Heart Risk Predictor</h1>
+        <p class="lede">A clean interface for your trained KNN model, built for quick patient input and clear prediction feedback.</p>
+        <div class="hero-actions" aria-label="Model highlights">
+          <span>15 features</span>
+          <span>Scaler connected</span>
+          <span>KNN model</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="heart-card">
+          <div class="heart-line"></div>
+          <div class="heart-pulse">
+            <span></span>
+          </div>
+          <div class="mini-stats">
+            <div>
+              <strong>98%</strong>
+              <span>Ready</span>
+            </div>
+            <div>
+              <strong>Live</strong>
+              <span>Prediction</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <form id="predictionForm" class="panel form-panel">
+        <div class="section-title">
+          <div>
+            <p class="kicker">Input form</p>
+            <h2>Patient Details</h2>
+          </div>
+          <p>Use the same units as your training data.</p>
+        </div>
+
+        <fieldset>
+          <legend>Profile</legend>
+          <div class="grid">
+            <label>
+              <span>Age</span>
+              <input name="Age" type="number" min="1" max="120" value="49" required>
+            </label>
+
+            <label>
+              <span>Sex</span>
+              <select name="Sex" required>
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Chest pain type</span>
+              <select name="ChestPainType" required>
+                <option value="ASY">Asymptomatic</option>
+                <option value="ATA">Atypical angina</option>
+                <option value="NAP">Non-anginal pain</option>
+                <option value="TA">Typical angina</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Vitals</legend>
+          <div class="grid">
+            <label>
+              <span>Resting blood pressure</span>
+              <input name="RestingBP" type="number" min="40" max="250" value="120" required>
+            </label>
+
+            <label>
+              <span>Cholesterol</span>
+              <input name="Cholesterol" type="number" min="0" max="700" value="220" required>
+            </label>
+
+            <label>
+              <span>Fasting blood sugar</span>
+              <select name="FastingBS" required>
+                <option value="0">120 mg/dl or below</option>
+                <option value="1">Above 120 mg/dl</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Maximum heart rate</span>
+              <input name="MaxHR" type="number" min="40" max="250" value="150" required>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Exercise Test</legend>
+          <div class="grid">
+            <label>
+              <span>Resting ECG</span>
+              <select name="RestingECG" required>
+                <option value="Normal">Normal</option>
+                <option value="ST">ST-T wave abnormality</option>
+                <option value="LVH">Left ventricular hypertrophy</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Exercise angina</span>
+              <select name="ExerciseAngina" required>
+                <option value="N">No</option>
+                <option value="Y">Yes</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Oldpeak</span>
+              <input name="Oldpeak" type="number" min="-5" max="10" step="0.1" value="1.0" required>
+            </label>
+
+            <label>
+              <span>ST slope</span>
+              <select name="ST_Slope" required>
+                <option value="Up">Up</option>
+                <option value="Flat">Flat</option>
+                <option value="Down">Down</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <button type="submit" id="submitButton">
+          <span class="button-icon" aria-hidden="true">+</span>
+          Predict Heart Risk
+        </button>
+      </form>
+
+      <aside class="panel result-panel">
+        <div class="section-title">
+          <div>
+            <p class="kicker">Output</p>
+            <h2>Prediction</h2>
+          </div>
+          <p>Saved KNN result</p>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="pulse"><span></span></div>
+          <h3>Ready for analysis</h3>
+          <p>Fill the form and run a prediction.</p>
+        </div>
+
+        <div id="result" class="result hidden" aria-live="polite">
+          <div class="score-ring">
+            <span id="confidenceValue">0%</span>
+          </div>
+          <span id="riskBadge" class="risk-badge"></span>
+          <h3 id="riskLabel"></h3>
+          <p id="riskMessage"></p>
+          <div class="meter"><div id="meterFill"></div></div>
+          <p id="confidence" class="confidence"></p>
+        </div>
+
+        <p id="errorBox" class="error hidden"></p>
+        <p class="note">This is an educational model interface, not a medical diagnosis. Please consult a qualified clinician for health decisions.</p>
+      </aside>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
